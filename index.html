@@ -1,32 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sr">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="DeliCure - Luksuzne charcuterie kutije sa najfinijim sirevima i suhomesnatim delikatesama. Savršen izbor za gurmansko uživanje i posebne prilike." />
-    <title>DeliCure</title>
+    <meta name="theme-color" content="#1e1712" />
+    <meta property="og:title" content="DeliCure · Charcuterie kutije" />
+    <meta property="og:description" content="U svakom zalogaju krije se svet bogatih aroma i luksuznih sastojaka." />
+    <meta property="og:image" content="https://delicure.rs/images/web/hero.webp" />
+    <meta property="og:type" content="website" />
+    <title>DeliCure · Charcuterie kutije</title>
     <link rel="icon" type="image/x-icon" href="images/Delicure.ico" />
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65"
-      crossorigin="anonymous"
-    />
-    <link rel="stylesheet" href="style.css" />
+
+    <!-- Enables the "hidden until revealed" states only when JS runs -->
+    <script>document.documentElement.classList.add('js');</script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="images/web/hero.webp" imagesrcset="images/web/hero-sm.webp 1200w, images/web/hero.webp 2000w" imagesizes="100vw" fetchpriority="high" />
 
-    <link
-      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
-    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+    <link rel="stylesheet" href="delicure.css" />
 
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- EmailJS (order emails) — unchanged -->
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <script>
       // Initialize EmailJS
@@ -34,930 +31,415 @@
         emailjs.init("Y_2059rb4Hn7k4EZR");
       })();
     </script>
-    <script type="module" src="email-service.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   </head>
-  <body id="pocetna">
-    <navbar>
-      <nav class="navbar sticky-top navbar-expand-lg st navbar-light" role="navigation" aria-label="Main navigation">
-        <div class="container d-flex justify-between py-3 py-md-0">
-          <a href="#pocetna" aria-label="DeliCure Home">
-            <img src="images/Logo.png" alt="DeliCure Logo" class="logo" />
-          </a>
-          <button
-            class="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarTogglerDemo02"
-            aria-controls="navbarTogglerDemo02"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
-          >
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          
-          <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-              <li class="nav-item">
-                <a class="nav-link" href="#pocetna" aria-label="Go to home section">Početna</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#about-heading" aria-label="Go to about us section">O nama</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#ingredients-heading" aria-label="Go to ingredients section">Sastojci</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#ordering-heading" aria-label="Go to ordering section">Poručivanje</a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </nav>
-    </navbar>
-    <header class="header" role="banner">
-      <div class="container d-flex justify-content-center align-items-center">
-        <h1 class="hero-header text-center">
-          U svakom zalogaju krije se svet bogatih aroma i luksuznih sastojaka.
-        </h1>
+  <body>
+    <a class="skip-link" href="#main">Preskoči na sadržaj</a>
+
+    <!-- ============ NAV ============ -->
+    <header class="nav" data-scrolled="false" data-menu="closed">
+      <div class="nav-inner">
+        <a href="#pocetna" class="nav-logo" aria-label="DeliCure početna">
+          <img src="images/web/logo-light.png" alt="DeliCure" class="logo logo-light" width="360" height="186" />
+          <img src="images/web/logo.png" alt="" aria-hidden="true" class="logo logo-dark" width="360" height="186" />
+        </a>
+
+        <nav class="nav-links" aria-label="Glavna navigacija">
+          <span class="nav-indicator" aria-hidden="true"></span>
+          <a href="#o-nama" data-section="o-nama">O nama</a>
+          <a href="#sastojci" data-section="sastojci">Sastojci</a>
+          <a href="#kutije" data-section="kutije">Kutije</a>
+        </nav>
+
+        <a href="#kutije" class="btn btn-gold btn-sm nav-cta">
+          Poruči
+          <span class="nav-cta-count" aria-hidden="true" data-cart-count>0</span>
+        </a>
+
+        <button class="nav-burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Otvori meni">
+          <span></span><span></span>
+        </button>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu">
+        <a href="#o-nama">O nama</a>
+        <a href="#sastojci">Sastojci</a>
+        <a href="#kutije">Kutije</a>
+        <a href="#kutije" class="btn btn-gold">Poruči kutiju</a>
       </div>
     </header>
-    <main role="main">
-      <section class="o_nama" aria-labelledby="about-heading">
-        <h2 id="about-heading" class="section-heading">O nama</h2>
-        <div class="line" aria-hidden="true"></div>
-        <div class="container">
-          <div class="row">
-            <div class="col-md-6">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="pocetna" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true">
+        <img
+          src="images/web/hero.webp"
+          srcset="images/web/hero-sm.webp 1200w, images/web/hero.webp 2000w"
+          sizes="100vw"
+          alt=""
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+
+      <div class="hero-inner container">
+        <p class="eyebrow hero-eyebrow">Charcuterie kutije · Novi Sad</p>
+        <h1 id="hero-title" class="hero-title" data-split>
+          U svakom zalogaju krije se svet <em>bogatih aroma</em> i luksuznih sastojaka.
+        </h1>
+        <p class="hero-sub">
+          Ručno složene kutije sa najfinijim sirevima, suhomesnatim delikatesama
+          i pomno biranim dodacima iz cele Evrope.
+        </p>
+        <div class="hero-ctas">
+          <a href="#kutije" class="btn btn-gold btn-lg">Poruči kutiju</a>
+          <a href="#sastojci" class="btn btn-ghost-light btn-lg">Pogledaj sastojke</a>
+        </div>
+      </div>
+
+      <a href="#o-nama" class="scroll-cue" aria-label="Skroluj dole">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Gorgonzola</span><i>✦</i>
+          <span>Grana Padano</span><i>✦</i>
+          <span>Slovenačka pršuta</span><i>✦</i>
+          <span>Bri sa saćem</span><i>✦</i>
+          <span>Gauda</span><i>✦</i>
+          <span>Suvi vrat</span><i>✦</i>
+          <span>Španska kobasica</span><i>✦</i>
+          <span>Goveđa pršuta</span><i>✦</i>
+          <span>Crna čokolada 75%</span><i>✦</i>
+          <span>Domaći med</span><i>✦</i>
+          <span>Pistaći</span><i>✦</i>
+          <span>Suve kajsije</span><i>✦</i>
+        </div>
+        <div class="marquee-group">
+          <span>Gorgonzola</span><i>✦</i>
+          <span>Grana Padano</span><i>✦</i>
+          <span>Slovenačka pršuta</span><i>✦</i>
+          <span>Bri sa saćem</span><i>✦</i>
+          <span>Gauda</span><i>✦</i>
+          <span>Suvi vrat</span><i>✦</i>
+          <span>Španska kobasica</span><i>✦</i>
+          <span>Goveđa pršuta</span><i>✦</i>
+          <span>Crna čokolada 75%</span><i>✦</i>
+          <span>Domaći med</span><i>✦</i>
+          <span>Pistaći</span><i>✦</i>
+          <span>Suve kajsije</span><i>✦</i>
+        </div>
+      </div>
+    </div>
+
+    <main id="main">
+      <!-- ============ O NAMA ============ -->
+      <section class="about section" id="o-nama" aria-labelledby="about-heading">
+        <div class="container about-grid">
+          <div class="about-copy">
+            <p class="eyebrow" data-reveal>O nama</p>
+            <h2 id="about-heading" class="section-title" data-reveal style="--delay: 60ms">
+              Strast prema hrani, <em>pretvorena u umetnost.</em>
+            </h2>
+            <div class="about-text" data-reveal style="--delay: 140ms">
               <p>
                 Osnovani 2025. godine, s misijom da spojimo vrhunske ukuse i vrhunski
                 doživljaj. Naši charcuterie box specijaliteti pažljivo su kreirani od
                 najfinijih sireva, suhomesnatih delikatesa i pomno biranih dodataka iz
                 cele Evrope. Svaka kutija je priča o harmoniji ukusa, savršena za
                 posebne trenutke, poklone ili jednostavno uživanje.
-                <br>
-                <br>
-                Naša kutija je savršen izbor za ljubitelje gurmanskih zalogaja, idealna za uživanje uz vaše omiljeno vino. Poručite vašu kutiju sada i prepustite se kulinarskom putovanju.
-                <br>
-                <br>
-                Dobrodošli u svet gde se strast prema hrani pretvara u umetnost.
               </p>
-           
+              <p>
+                Naša kutija je savršen izbor za ljubitelje gurmanskih zalogaja, idealna
+                za uživanje uz vaše omiljeno vino. Poručite vašu kutiju sada i
+                prepustite se kulinarskom putovanju.
+              </p>
             </div>
-            <div class="col-md-6">
-              <div class="image-holder-section">
-                <div>
-                  <img src="images/o_nama/o_nama_2.jpg" class="making_2" alt="Proces izrade 2" />
-                </div>
-                <div>
-                  <img src="images/o_nama/o_nama_1.jpg" class="making_1" alt="Proces izrade 1" />
-                </div>
-              </div>
 
-            </div>
+            <ul class="pillars">
+              <li data-reveal style="--delay: 0ms">
+                <span class="pillar-num">01</span>
+                <strong>Iz cele Evrope</strong>
+                <span>Italija, Španija, Holandija, Danska, Slovenija i Crna Gora.</span>
+              </li>
+              <li data-reveal style="--delay: 90ms">
+                <span class="pillar-num">02</span>
+                <strong>Ručno složeno</strong>
+                <span>Svaka kutija se slaže ručno, za vaš datum i vreme.</span>
+              </li>
+              <li data-reveal style="--delay: 160ms">
+                <span class="pillar-num">03</span>
+                <strong>Savršeno uz vino</strong>
+                <span>Balans slanog, slatkog i hrskavog u svakom zalogaju.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="about-media">
+            <figure class="about-img about-img-a" data-clip>
+              <img src="images/web/o_nama_2.webp" alt="Slaganje charcuterie kutije" loading="lazy" decoding="async" width="667" height="1000" data-parallax="-0.06" />
+            </figure>
+            <figure class="about-img about-img-b" data-clip style="--delay: 160ms">
+              <img src="images/web/o_nama_1.webp" alt="Detalj pripreme kutije" loading="lazy" decoding="async" width="667" height="1000" data-parallax="0.05" />
+            </figure>
+            <p class="about-quote" data-reveal style="--delay: 320ms">
+              „Dobrodošli u svet gde se strast prema hrani pretvara u umetnost.“
+            </p>
           </div>
         </div>
       </section>
-      <section class="sastojci" aria-labelledby="ingredients-heading">
-        <h2 id="ingredients-heading" class="section-heading">Sastojci</h2>
-        <div class="line" aria-hidden="true"></div>
-        <div class="lista">
-          <div class="row">
-          <div class="col-md-6 my-3">
-          <div class="sastojak reversed">
-            <p>
-              Bri ima glatku, kremastu teksturu i blag, masni ukus sa blagim
-              notama orašastih plodova i gljiva.
-              Saće kao savršen dodatak bri siru na kojem se i nalazi predstavlja savršenu kombinaciju punog ukusa i slatkoće.
-              Suva španska kobasica je napravljena od bogatog ukusnog iberijskog mesa i prirodnom belom korom koja čuva aromu i daje zemljastu notu, idealna  je za fine zalogaje uz sir i vino.
-           
+
+      <!-- ============ SASTOJCI ============ -->
+      <section class="ingredients section section-dark" id="sastojci" aria-labelledby="ingredients-heading">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow" data-reveal>Sastojci</p>
+            <h2 id="ingredients-heading" class="section-title" data-reveal style="--delay: 60ms">
+              Pažljivo birani, <em>zalogaj po zalogaj.</em>
+            </h2>
+            <p class="section-lead" data-reveal style="--delay: 120ms">
+              Svaki sastojak je izabran zbog kvaliteta i načina na koji se slaže sa ostalima.
             </p>
-            <img src="images/sastojci/bri-sace-kobasica.jpg" alt="Bri, saće i kobasica" />
-          </div>
-          </div>
-          <div class="col-md-6 my-3">
-          <div class="sastojak">
-            <img src="images/sastojci/gauda-grozdje-suvivrat.jpg" alt="Gauda, grožđe i suvi vrat" />
-            <p>
-            
-              Gauda kao jedan od najpoznatijih holandskih sireva,
-              donosi savršen balans slatkoće i pikantnosti. Suvi vrat iz
-              Crne Gore je autentična delikatesa napravljena od pažljivo odabranog
-              svinjskog mesa. Proizvodi se tradicionalnim metodama sušenja i
-              začinjavanja. Sveže grožđe donosi osvežavajuću slatkoću i sočnost.
-              Idealan je partner za sireve i orašaste plodove, stvarajući savršen
-              balans ukusa.
-            </p>
-          </div>
-          </div>
-          <div class="col-md-6 my-3">
-          <div class="sastojak reversed">
-            <p>
-              
-              Crna čokolada obogaćuje ukus našoj kutiji svojim intenzitetom, čak sa 75% kakaa.
-              Uživajte u slatkom i prirodnom ukusu suvih kajsija koje dodaju savršen kontrast slanim i pikantnim ukusima ostalih delikatesa u našoj kutiji.
-            
-             </p>
-            <img src="images/sastojci/kajsija-cokolada.jpg" alt="Kajsija i čokolada" />
-          </div>
-          </div>
-          <div class="col-md-6 my-3">
-          <div class="sastojak">
-            <img src="images/sastojci/masline-krekeri-prsuta.jpg" alt="Masline, krekeri i pršuta" />
-            <p>
-              Masline dodaju suptilnu slanoću i bogatstvo svakom zalogaju. Odabrane su zbog
-              svog kvaliteta i savršeno se uklapaju sa sirevima i mesnim
-              delicijama. Naši hrskavi krekeri su idealna baza za sireve, meso i
-              med. Njihova neutralna i blago slana aroma savršeno dopunjuje bogate
-              ukuse ostalih sastojaka. Goveđa pršuta – suptilna snaga ukusa, dimljena tradicijom i sečena na zalogaje koji govore više od reči.
-            </p>
+          </header>
+
+          <div class="ing-grid">
+            <article class="ing-card" data-reveal style="--delay: 0ms">
+              <div class="ing-img"><img src="images/web/bri-sace-kobasica.webp" alt="Bri, saće i kobasica" loading="lazy" decoding="async" width="1000" height="1000" /></div>
+              <div class="ing-body">
+                <h3>Bri, saće i kobasica</h3>
+                <p>
+                  Bri ima glatku, kremastu teksturu i blag, masni ukus sa notama orašastih plodova i gljiva.
+                  Saće na briju donosi savršenu kombinaciju punog ukusa i slatkoće. Suva španska kobasica
+                  od iberijskog mesa, sa prirodnom belom korom koja čuva aromu i daje zemljastu notu.
+                </p>
               </div>
+            </article>
+
+            <article class="ing-card" data-reveal style="--delay: 90ms">
+              <div class="ing-img"><img src="images/web/gauda-grozdje-suvivrat.webp" alt="Gauda, grožđe i suvi vrat" loading="lazy" decoding="async" width="1000" height="1000" /></div>
+              <div class="ing-body">
+                <h3>Gauda, grožđe i suvi vrat</h3>
+                <p>
+                  Gauda, jedan od najpoznatijih holandskih sireva, donosi balans slatkoće i pikantnosti.
+                  Suvi vrat iz Crne Gore je autentična delikatesa, proizvedena tradicionalnim sušenjem i
+                  začinjavanjem. Sveže grožđe donosi osvežavajuću slatkoću i sočnost.
+                </p>
+              </div>
+            </article>
+
+            <article class="ing-card" data-reveal style="--delay: 160ms">
+              <div class="ing-img"><img src="images/web/kajsija-cokolada.webp" alt="Kajsija i čokolada" loading="lazy" decoding="async" width="1000" height="1000" /></div>
+              <div class="ing-body">
+                <h3>Čokolada i kajsije</h3>
+                <p>
+                  Crna čokolada sa čak 75% kakaa obogaćuje kutiju svojim intenzitetom. Suve kajsije
+                  dodaju slatki, prirodni ukus i savršen kontrast slanim i pikantnim delikatesama.
+                </p>
+              </div>
+            </article>
+
+            <article class="ing-card" data-reveal style="--delay: 0ms">
+              <div class="ing-img"><img src="images/web/masline-krekeri-prsuta.webp" alt="Masline, krekeri i pršuta" loading="lazy" decoding="async" width="1000" height="1000" /></div>
+              <div class="ing-body">
+                <h3>Masline, krekeri i goveđa pršuta</h3>
+                <p>
+                  Masline dodaju suptilnu slanoću i bogatstvo svakom zalogaju. Hrskavi krekeri su idealna
+                  baza za sireve, meso i med. Goveđa pršuta: suptilna snaga ukusa, dimljena tradicijom i
+                  sečena na zalogaje koji govore više od reči.
+                </p>
+              </div>
+            </article>
+
+            <article class="ing-card" data-reveal style="--delay: 90ms">
+              <div class="ing-img"><img src="images/web/med-orasasti-gorgonzola.webp" alt="Med, orašasti plodovi i gorgonzola" loading="lazy" decoding="async" width="1000" height="1000" /></div>
+              <div class="ing-body">
+                <h3>Med, orašasti plodovi i plavi sir</h3>
+                <p>
+                  Domaći med sa liofilizovanim limunom i borovnicom. Bademi, orasi, lešnici i pistaći
+                  dodaju sloj teksture i ukusa. Kremasti plavi sir iz Danske ima jedinstven, oštar ukus
+                  i glatku teksturu.
+                </p>
+              </div>
+            </article>
+
+            <article class="ing-card" data-reveal style="--delay: 160ms">
+              <div class="ing-img"><img src="images/web/parmezan-prsuta.webp" alt="Parmezan i pršuta" loading="lazy" decoding="async" width="1000" height="1000" /></div>
+              <div class="ing-body">
+                <h3>Pršuta i Grana Padano</h3>
+                <p>
+                  Tanko sečena slovenačka pršuta, bogatog dimljenog ukusa. Grana Padano iz porodice
+                  parmezana: zlatno žuta boja, zrnasta tekstura i pun ukus sa notama oraha i karamele.
+                </p>
+              </div>
+            </article>
           </div>
-          <div class="col-md-6 my-3">
-          <div class="sastojak reversed">
-            <p>
-               
-              Domaći med sa liofilizovanim voćem, limunom i borovnicom, dodaju prirodnu slatkoću i autentičan ukus vašem obroku. Naša kutija sadrži pažljivo odabrane orašaste
-              plodove kao što su bademi, orasi, lešnici i pistaci. Ovi hrskavi i
-              hranljivi plodovi dodaju dodatni sloj teksture i ukusa vašem
-              gurmanskom iskustvu. Naš kremasti plavi sir iz Danske ima
-              jedinstven, oštar ukus i glatku teksturu.
-              </p>
-            <img src="images/sastojci/med-orasasti-gorgonzola.jpg" alt="Med, orašasti plodovi i gorgonzola" />
-          </div>
-          </div>
-          <div class="col-md-6 my-3">
-          <div class="sastojak">
-            <img src="images/sastojci/parmezan-prsuta.jpg" alt="Parmezan i pršuta" />
-            <p>
-              Pršuta nam dolazi pravo iz  Slovenije i pravi je užitak za ljubitelje finih ukusa. Slovenačka pršuta je tanko sečena, sa bogatim, dimljenim ukusom koji savršeno dopunjuje svaki obrok.
-              Grana Padano je sir iz porodice parmezana koji ima zlatno žutu boju, zrnastu teksturu i bogat, pun ukus sa notama oraha i karamele.
-      
-            </p>
-          </div>
-       
         </div>
       </section>
-      <!-- <section>
-        <h1 id="ponuda">Ponuda</h1>
-        <div class="line"></div>
-      </section> -->
-      <section class="porucivanje" aria-labelledby="ordering-heading">
-        <h2 id="ordering-heading" class="section-heading">Poručivanje</h2>
-        <div class="line" aria-hidden="true"></div>
-        <div class="container pt-5">
-          <form id="orderForm" action="save-order.php" method="POST" aria-label="Order form">
-            <div class="row">
-              <div class="col-md-3">
-                <div class="porudzbina">
-                  <img src="images/porudzbina/mala_1.jpg" alt="">
-                  <p>Box No.1 - mini</p>
-                  <button type="button" class="btn btn-sm btn-outline-secondary details-btn" data-bs-toggle="modal" data-bs-target="#mala1Modal">Detalji</button>
-                  <div class="fixed-price">
-                    <span class="price-label">Cena:</span>
-                    <span class="price-value">6.000 RSD</span>
-                  </div>
-                  <div class="quantity-controls">
-                    <button type="button" class="quantity-btn minus" onclick="updateQuantity('mala1', -1)">-</button>
-                    <span class="quantity" id="mala1">0</span>
-                    <button type="button" class="quantity-btn plus" onclick="updateQuantity('mala1', 1)">+</button>
-                  </div>
-                  <div class="product-price">
-                    <span class="price-amount" id="mala1_price">Ukupno: 0 RSD</span>
-                  </div>
-                  <input type="hidden" name="mala1_quantity" value="0">
-                </div>
-              </div>
-              <div class="col-md-3">
-                <div class="porudzbina">
-                  <img src="images/porudzbina/mala_2.jpg" alt="">
-                  <p>Box No.2 - mini</p>
-                  <button type="button" class="btn btn-sm btn-outline-secondary details-btn" data-bs-toggle="modal" data-bs-target="#mala2Modal">Detalji</button>
-                  <div class="fixed-price">
-                    <span class="price-label">Cena:</span>
-                    <span class="price-value">6.000 RSD</span>
-                  </div>
-                  <div class="quantity-controls">
-                    <button type="button" class="quantity-btn minus" onclick="updateQuantity('mala2', -1)">-</button>
-                    <span class="quantity" id="mala2">0</span>
-                    <button type="button" class="quantity-btn plus" onclick="updateQuantity('mala2', 1)">+</button>
-                  </div>
-                  <div class="product-price">
-                    <span class="price-amount" id="mala2_price">Ukupno: 0 RSD</span>
-                  </div>
-                  <input type="hidden" name="mala2_quantity" value="0">
-                </div>
-              </div>
-              <div class="col-md-3">
-                <div class="porudzbina">
-                  <img src="images/porudzbina/srednja.jpg" alt="">
-                  <p>Box No.3 - medium</p>
-                  <button type="button" class="btn btn-sm btn-outline-secondary details-btn" data-bs-toggle="modal" data-bs-target="#srednjaModal">Detalji</button>
-                  <div class="fixed-price">
-                    <span class="price-label">Cena:</span>
-                    <span class="price-value">10.000 RSD</span>
-                  </div>
-                  <div class="quantity-controls">
-                    <button type="button" class="quantity-btn minus" onclick="updateQuantity('srednja', -1)">-</button>
-                    <span class="quantity" id="srednja">0</span>
-                    <button type="button" class="quantity-btn plus" onclick="updateQuantity('srednja', 1)">+</button>
-                  </div>
-                  <div class="product-price">
-                    <span class="price-amount" id="srednja_price">Ukupno: 0 RSD</span>
-                  </div>
-                  <input type="hidden" name="srednja_quantity" value="0">
-                </div>
-              </div>
-              <div class="col-md-3">
-                <div class="porudzbina">
-                  <img src="images/porudzbina/velika.jpg" alt="">
-                  <p>Box No.4 - large</p>
-                  <button type="button" class="btn btn-sm btn-outline-secondary details-btn" data-bs-toggle="modal" data-bs-target="#velikaModal">Detalji</button>
-                  <div class="fixed-price">
-                    <span class="price-label">Cena:</span>
-                    <span class="price-value">15.000 RSD</span>
-                  </div>
-                  <div class="quantity-controls">
-                    <button type="button" class="quantity-btn minus" onclick="updateQuantity('velika', -1)">-</button>
-                    <span class="quantity" id="velika">0</span>
-                    <button type="button" class="quantity-btn plus" onclick="updateQuantity('velika', 1)">+</button>
-                  </div>
-                  <div class="product-price">
-                    <span class="price-amount" id="velika_price">Ukupno: 0 RSD</span>
-                  </div>
-                  <input type="hidden" name="velika_quantity" value="0">
-                </div>
-              </div>
+
+      <!-- ============ PORUČIVANJE ============ -->
+      <section class="order section" id="kutije" aria-labelledby="ordering-heading">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow" data-reveal>Poručivanje</p>
+            <h2 id="ordering-heading" class="section-title" data-reveal style="--delay: 60ms">
+              Izaberite <em>svoju kutiju.</em>
+            </h2>
+            <p class="section-lead" data-reveal style="--delay: 120ms">
+              Molimo vas da porudžbine izvršite najmanje 24 sata unapred.
+            </p>
+          </header>
+
+          <form id="orderForm" novalidate aria-label="Forma za porudžbinu">
+            <div class="box-grid">
+              <!-- Cards are rendered from the BOXES data in main.js -->
             </div>
 
-            <div class="delivery-time mt-5">
-              <h3 class="text-center mb-4">Vreme dostave</h3>
-              <h4 class="text-center mb-4">Molimo Vas da porudžbine izvršite najmanje 24 sata unapred</h4>
-              <div class="row justify-content-center">
-                <div class="col-md-6">
-                  <div class="form-group">
-                    <label for="delivery_datetime" id="delivery_datetime_label">Izaberite datum i vreme dostave</label>
-                    <input type="text" class="form-control" id="delivery_datetime" name="delivery_datetime" required aria-labelledby="delivery_datetime_label">
+            <div class="checkout">
+              <div class="checkout-fields" data-reveal>
+                <fieldset>
+                  <legend><span class="step">1</span> Vreme dostave</legend>
+                  <div class="field">
+                    <input type="text" id="delivery_datetime" name="delivery_datetime" required placeholder=" " autocomplete="off" />
+                    <label for="delivery_datetime">Datum i vreme dostave</label>
+                    <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" /></svg>
                   </div>
+                </fieldset>
+
+                <fieldset>
+                  <legend><span class="step">2</span> Vaši podaci</legend>
+                  <div class="field-row">
+                    <div class="field">
+                      <input type="text" id="ime" name="ime" required placeholder=" " autocomplete="given-name" />
+                      <label for="ime">Ime</label>
+                    </div>
+                    <div class="field">
+                      <input type="text" id="prezime" name="prezime" required placeholder=" " autocomplete="family-name" />
+                      <label for="prezime">Prezime</label>
+                    </div>
+                  </div>
+                  <div class="field-row">
+                    <div class="field">
+                      <input type="tel" id="telefon" name="telefon" required placeholder=" " autocomplete="tel" />
+                      <label for="telefon">Broj telefona</label>
+                    </div>
+                    <div class="field">
+                      <input type="email" id="email" name="email" required placeholder=" " autocomplete="email" />
+                      <label for="email">Email</label>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <input type="text" id="adresa" name="adresa" required placeholder=" " autocomplete="street-address" />
+                    <label for="adresa">Adresa dostave</label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <aside class="summary" aria-labelledby="summary-title" data-reveal style="--delay: 100ms">
+                <h3 id="summary-title"><span class="step">3</span> Pregled porudžbine</h3>
+                <p class="summary-empty">Još niste izabrali nijednu kutiju.</p>
+                <ul class="summary-items"></ul>
+                <div class="summary-total">
+                  <span>Ukupno za plaćanje</span>
+                  <strong class="total-amount" aria-live="polite">0 RSD</strong>
                 </div>
-              </div>
+                <p class="form-error" role="alert" hidden></p>
+                <button type="submit" class="btn btn-ink btn-lg btn-block submit-btn">
+                  <span class="submit-label">Pošalji porudžbinu</span>
+                  <span class="spinner" aria-hidden="true"></span>
+                </button>
+                <p class="summary-note">Plaćanje pri preuzimanju. Potvrdu šaljemo na vaš email.</p>
+              </aside>
             </div>
 
-            <div class="customer-info mt-5">
-              <h3 class="text-center mb-4">Vaši podaci</h3>
-              <div class="row justify-content-center">
-                <div class="col-md-10">
-                  <div class="row">
-                    <div class="col-md-6">
-                      <div class="form-group mb-3">
-                        <label for="ime" id="ime_label">Ime</label>
-                        <input type="text" class="form-control" id="ime" name="ime" required aria-labelledby="ime_label">
-                      </div>
-                    </div>
-                    <div class="col-md-6">
-                      <div class="form-group mb-3">
-                        <label for="prezime" id="prezime_label">Prezime</label>
-                        <input type="text" class="form-control" id="prezime" name="prezime" required aria-labelledby="prezime_label">
-                      </div>
-                    </div>
-                  </div>
-                  <div class="row">
-                    <div class="col-md-6">
-                      <div class="form-group mb-3">
-                        <label for="telefon" id="telefon_label">Broj telefona</label>
-                        <input type="tel" class="form-control" id="telefon" name="telefon" required aria-labelledby="telefon_label">
-                      </div>
-                    </div>
-                    <div class="col-md-6">
-                      <div class="form-group mb-3">
-                        <label for="adresa" id="adresa_label">Adresa</label>
-                        <input type="text" class="form-control" id="adresa" name="adresa" required aria-labelledby="adresa_label">
-                      </div>
-                    </div>
-                    <div class="col-md-6">
-                      <div class="form-group mb-3">
-                        <label for="email" id="email_label">Email</label>
-                        <input type="email" class="form-control" id="email" name="email" required aria-labelledby="email_label">
-                      </div>  
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="checkout-summary mt-5" style="display: none;">
-              <h3 class="text-center mb-4">Pregled porudžbine</h3>
-              <div class="order-items">
-                <!-- Order items will be dynamically added here -->
-              </div>
-              <div class="order-total">
-                <h4>Ukupno za plaćanje:</h4>
-                <h4 class="total-amount">0 RSD</h4>
-              </div>
-            </div>
-
-            <div class="text-center mt-4">
-              <button type="submit" class="submit-btn">Poruči</button>
-            </div>
+            <!-- Quantities posted with the form (kept for compatibility) -->
+            <input type="hidden" name="mala1_quantity" value="0" />
+            <input type="hidden" name="mala2_quantity" value="0" />
+            <input type="hidden" name="srednja_quantity" value="0" />
+            <input type="hidden" name="velika_quantity" value="0" />
           </form>
         </div>
-
-        <!-- Add Flatpickr CSS and JS -->
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-        <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-        <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/sr.js"></script>
-
-        <!-- Add this to your existing scripts -->
-        <script>
-          document.addEventListener('DOMContentLoaded', function() {
-            // Initialize Flatpickr
-            flatpickr("#delivery_datetime", {
-              enableTime: true,
-              dateFormat: "d.m.Y H:i",
-              minDate: "today",
-              time_24hr: true,
-              minuteIncrement: 30,
-              locale: "sr",
-              theme: "light",
-              placeholder: "Izaberite datum i vreme dostave",
-              // Custom colors to match website theme
-              theme: "light",
-              customClass: "delicure-calendar"
-            });
-          });
-        </script>
       </section>
     </main>
 
-    <footer class="footer" role="contentinfo">
-      <div class="footer-content">
-        <div class="footer-section">
-          <h3>DeliCure</h3>
-          <p>U svakom zalogaju krije se svet bogatih aroma i luksuznih sastojaka.</p>
-          <div class="social-links">
-            <a href="https://www.instagram.com/delicure/" class="social-link" aria-label="Visit our Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
-            <a href="#" class="social-link" aria-label="Contact us on WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+    <!-- Mobile floating cart bar -->
+    <a href="#summary-title" class="cart-bar" aria-hidden="true" tabindex="-1">
+      <span class="cart-bar-count"><b data-cart-count>0</b> kutija</span>
+      <span class="cart-bar-total">0 RSD</span>
+      <span class="cart-bar-cta">Nastavi →</span>
+    </a>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div>
+          <img src="images/web/logo-light.png" alt="DeliCure" class="footer-logo" width="360" height="186" loading="lazy" />
+          <p class="footer-tag">U svakom zalogaju krije se svet bogatih aroma i luksuznih sastojaka.</p>
+        </div>
+        <div>
+          <h4>Kontakt</h4>
+          <ul class="footer-list">
+            <li><a href="tel:+381665875646">+381 66 587 5646</a></li>
+            <li><a href="mailto:delicurens@gmail.com">delicurens@gmail.com</a></li>
+            <li>Novi Sad, Srbija</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Pratite nas</h4>
+          <div class="socials">
+            <a href="https://www.instagram.com/delicure/" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" /></svg>
+            </a>
+            <a href="https://wa.me/381665875646" target="_blank" rel="noopener" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19l-4 1z" /><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.3-1.8-.9-.8.8c-1-.4-1.9-1.3-2.3-2.3l.8-.8-.9-1.8L9 9.5z" fill="currentColor" stroke="none" /></svg>
+            </a>
           </div>
         </div>
-        <div class="footer-section">
-          <h3>Kontakt</h3>
-          <p><i class="fas fa-phone"></i> +381 66 587 5646</p>
-          <p><i class="fas fa-envelope"></i> delicurens@gmail.com</p>
-          <p><i class="fas fa-map-marker-alt"></i> Novi Sad, Srbija</p>
-        </div>
       </div>
-      <div class="footer-bottom">
-        <p>&copy;2025. DeliCure. Sva prava zadržana.</p>
+      <div class="container footer-bottom">
+        <p>&copy; 2025 DeliCure. Sva prava zadržana.</p>
       </div>
     </footer>
-    <!-- Fullscreen Modal -->
-    <div class="modal" id="imageModal" onclick="closeModal()">
-      <span class="close" onclick="closeModal()">&times;</span>
-      <img id="modalImage" />
-    </div>
-    <!-- Swiper JS -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
-      crossorigin="anonymous"
-    ></script>
-    
-    <!-- MailerSend Library -->
-    <script src="https://cdn.jsdelivr.net/npm/mailersend@2.0.1/dist/mailersend.min.js"></script>
-    <script>
-      // Check if MailerSend is loaded
-      document.addEventListener('DOMContentLoaded', function() {
-        console.log("Checking MailerSend library...");
-        
-        // Only create simulation objects if the real MailerSend is not available
-        if (typeof window.MailerSend === 'undefined') {
-          console.log("MailerSend library not found, using simulation mode");
-          
-          // Create a global MailerSend object with dummy methods for simulation
-          window.MailerSend = function() {
-            console.log("Using simulated MailerSend");
-            return {
-              email: {
-                send: function() {
-                  console.log("Simulating email send");
-                  return Promise.resolve({ success: true, simulated: true });
-                }
-              }
-            };
-          };
-          
-          window.Sender = function() { 
-            console.log("Using simulated Sender");
-            return {}; 
-          };
-          
-          window.Recipient = function() { 
-            console.log("Using simulated Recipient");
-            return {}; 
-          };
-          
-          window.EmailParams = function() {
-            console.log("Using simulated EmailParams");
-            return {
-              setFrom: function() { return this; },
-              setTo: function() { return this; },
-              setReplyTo: function() { return this; },
-              setSubject: function() { return this; },
-              setHtml: function() { return this; },
-              setText: function() { return this; }
-            };
-          };
-          
-          console.log("MailerSend simulation setup complete");
-        } else {
-          console.log("MailerSend library found and ready to use");
-        }
-      });
-    </script>
-    
-    <!-- EmailJS Service -->
-    <script type="module" src="email-service.js"></script>
-    
-    <!-- Scroll Animation Script -->
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        // Check if this is the first visit
-        const hasVisited = sessionStorage.getItem('hasVisitedBefore');
-        
-        // Add animation classes to elements when they come into view
-        const animateOnScroll = function() {
-          const elements = document.querySelectorAll('.o_nama p, .sastojci p, .section-heading, .line, .image-holder-section img');
-          
-          elements.forEach(element => {
-            if (element && element.getBoundingClientRect) {
-              const elementPosition = element.getBoundingClientRect().top;
-              const windowHeight = window.innerHeight;
-              
-              if (elementPosition < windowHeight - 100) {
-                element.classList.add('animated');
-              }
-            }
-          });
-          
-          // Handle sastojak elements differently - only animate once on first visit
-          if (!hasVisited) {
-            const sastojakElements = document.querySelectorAll('.sastojak');
-            sastojakElements.forEach((element, index) => {
-              if (element && element.getBoundingClientRect) {
-                const elementPosition = element.getBoundingClientRect().top;
-                const windowHeight = window.innerHeight;
-                
-                if (elementPosition < windowHeight - 100) {
-                  // Add a slight delay based on index
-                  setTimeout(() => {
-                    element.classList.add('animate-once');
-                  }, index * 200);
-                }
-              }
-            });
-          } else {
-            // If not first visit, make sure all sastojak elements are visible
-            const sastojakElements = document.querySelectorAll('.sastojak');
-            sastojakElements.forEach(element => {
-              if (element) {
-                element.style.opacity = '1';
-              }
-            });
-          }
-        };
-        
-        // Run on scroll
-        window.addEventListener('scroll', animateOnScroll);
-        
-        // Run once on page load
-        animateOnScroll();
-        
-        // Mark that user has visited
-        if (!hasVisited) {
-          sessionStorage.setItem('hasVisitedBefore', 'true');
-        }
-        
-        // Add navbar shadow on scroll
-        window.addEventListener('scroll', function() {
-          const navbar = document.querySelector('.navbar');
-          if (navbar) {
-            if (window.scrollY > 50) {
-              navbar.classList.add('shadow');
-            } else {
-              navbar.classList.remove('shadow');
-            }
-          }
-        });
-      });
-    </script>
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        // Product prices (in RSD)
-        const prices = {
-          mala1: 6000,
-          mala2: 6000,
-          srednja: 10000,
-          velika: 15000
-        };
-
-        // Initialize checkout summary and prices
-        updateCheckoutSummary();
-        updateAllPrices();
-
-        // Handle quantity updates
-        window.updateQuantity = function(id, change) {
-          const quantityElement = document.getElementById(id);
-          if (!quantityElement) return;
-          
-          const controls = quantityElement.closest('.quantity-controls');
-          if (!controls) return;
-          
-          const hiddenInput = controls.closest('.porudzbina')?.querySelector('input[type="hidden"]');
-          if (!hiddenInput) return;
-          
-          let currentQuantity = parseInt(quantityElement.textContent);
-          currentQuantity += change;
-          
-          // Prevent negative quantities
-          if (currentQuantity < 0) {
-            currentQuantity = 0;
-          }
-          
-          quantityElement.textContent = currentQuantity;
-          hiddenInput.value = currentQuantity;
-          
-          // Update price for this product
-          updateProductPrice(id);
-          
-          // Update checkout summary
-          updateCheckoutSummary();
-        };
-
-        // Update price for a single product
-        function updateProductPrice(id) {
-          const quantityElement = document.getElementById(id);
-          if (!quantityElement) return;
-          
-          const quantity = parseInt(quantityElement.textContent);
-          const price = prices[id];
-          if (!price) return;
-          
-          const totalPrice = quantity * price;
-          const priceElement = document.getElementById(id + '_price');
-          if (priceElement) {
-            priceElement.textContent = `Ukupno: ${totalPrice.toLocaleString()} RSD`;
-          }
-        }
-
-        // Update all product prices
-        function updateAllPrices() {
-          Object.keys(prices).forEach(id => {
-            updateProductPrice(id);
-          });
-        }
-
-        // Update checkout summary
-        function updateCheckoutSummary() {
-          const checkoutSummary = document.querySelector('.checkout-summary');
-          const orderItems = document.querySelector('.order-items');
-          const totalAmount = document.querySelector('.total-amount');
-          
-          if (!checkoutSummary || !orderItems || !totalAmount) return;
-          
-          // Clear existing items
-          orderItems.innerHTML = '';
-          
-          let total = 0;
-          let hasItems = false;
-          
-          // Add each product to the summary
-          document.querySelectorAll('.porudzbina').forEach(div => {
-            const hiddenInput = div.querySelector('input[type="hidden"]');
-            if (!hiddenInput) return;
-            
-            const quantity = parseInt(hiddenInput.value);
-            if (quantity > 0) {
-              hasItems = true;
-              const productId = div.querySelector('.quantity')?.id;
-              if (!productId) return;
-              
-              const productName = div.querySelector('p')?.textContent || '';
-              const productImage = div.querySelector('img')?.src || '';
-              const price = prices[productId];
-              if (!price) return;
-              
-              const subtotal = price * quantity;
-              total += subtotal;
-              
-              // Create order item element
-              const orderItem = document.createElement('div');
-              orderItem.className = 'order-item';
-              orderItem.innerHTML = `
-                <div class="order-item-info">
-                  <img src="${productImage}" alt="${productName}" class="order-item-image">
-                  <div class="order-item-details">
-                    <span class="order-item-name">${productName}</span>
-                    <div class="order-item-meta">
-                      <span class="order-item-quantity">${quantity} kom</span>
-                      <span class="order-item-price">${subtotal.toLocaleString()} RSD</span>
-                    </div>
-                  </div>
-                </div>
-              `;
-              
-              orderItems.appendChild(orderItem);
-            }
-          });
-          
-          // Show/hide checkout summary
-          checkoutSummary.style.display = hasItems ? 'block' : 'none';
-          
-          // Update total amount
-          totalAmount.textContent = `${total.toLocaleString()} RSD`;
-        }
-
-        // Handle form submission
-        const orderForm = document.getElementById('orderForm');
-        if (orderForm) {
-          orderForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Show loading state
-            const submitBtn = this.querySelector('button[type="submit"]');
-            if (!submitBtn) return;
-            
-            const originalText = submitBtn.innerHTML;
-            submitBtn.innerHTML = 'Slanje...';
-            submitBtn.disabled = true;
-            
-            // Collect form data
-            const formData = new FormData(this);
-            
-            // Add quantities
-            const mala1Quantity = document.querySelector('input[name="mala1_quantity"]');
-            const mala2Quantity = document.querySelector('input[name="mala2_quantity"]');
-            const srednjaQuantity = document.querySelector('input[name="srednja_quantity"]');
-            const velikaQuantity = document.querySelector('input[name="velika_quantity"]');
-            
-            if (mala1Quantity) formData.append('mala1_quantity', mala1Quantity.value);
-            if (mala2Quantity) formData.append('mala2_quantity', mala2Quantity.value);
-            if (srednjaQuantity) formData.append('srednja_quantity', srednjaQuantity.value);
-            if (velikaQuantity) formData.append('velika_quantity', velikaQuantity.value);
-            
-            // Create order data object
-            const orderData = {
-                order_id: generateOrderId(),
-                customer: {
-                    ime: formData.get('ime'),
-                    prezime: formData.get('prezime'),
-                    adresa: formData.get('adresa'),
-                    telefon: formData.get('telefon'),
-                    email: formData.get('email')
-                },
-                delivery: {
-                    datetime: formData.get('delivery_datetime')
-                },
-                items: {
-                    mala1: {
-                        quantity: parseInt(formData.get('mala1_quantity')),
-                        total: parseInt(formData.get('mala1_quantity')) * 6000
-                    },
-                    mala2: {
-                        quantity: parseInt(formData.get('mala2_quantity')),
-                        total: parseInt(formData.get('mala2_quantity')) * 6000
-                    },
-                    srednja: {
-                        quantity: parseInt(formData.get('srednja_quantity')),
-                        total: parseInt(formData.get('srednja_quantity')) * 10000
-                    },
-                    velika: {
-                        quantity: parseInt(formData.get('velika_quantity')),
-                        total: parseInt(formData.get('velika_quantity')) * 15000
-                    }
-                },
-                total: parseInt(formData.get('mala1_quantity')) * 6000 + 
-                       parseInt(formData.get('mala2_quantity')) * 6000 + 
-                       parseInt(formData.get('srednja_quantity')) * 10000 + 
-                       parseInt(formData.get('velika_quantity')) * 15000
-            };
-
-            // Format delivery date and time
-            const deliveryDateTime = new Date(formData.get('delivery_datetime'));
-            const deliveryDate = deliveryDateTime.toLocaleDateString('sr-RS', {
-              day: '2-digit',
-              month: '2-digit',
-              year: 'numeric'
-            });
-            const deliveryTime = deliveryDateTime.toLocaleTimeString('sr-RS', {
-              hour: '2-digit',
-              minute: '2-digit'
-            });
-
-            // Create order items array for template
-            const orderItems = [];
-            if (orderData.items.mala1.quantity > 0) {
-                orderItems.push({
-                    name: "Box No.1-mini",
-                    units: orderData.items.mala1.quantity,
-                    price: 6000,
-                    image_url: "https://delicure.rs/images/porudzbina/mala_1.jpg"
-                });
-            }
-            if (orderData.items.mala2.quantity > 0) {
-                orderItems.push({
-                    name: "Box No.2-mini",
-                    units: orderData.items.mala2.quantity,
-                    price: 6000,
-                    image_url: "https://delicure.rs/images/porudzbina/mala_2.jpg"
-                });
-            }
-            if (orderData.items.srednja.quantity > 0) {
-                orderItems.push({
-                    name: "Box No.3-medium",
-                    units: orderData.items.srednja.quantity,
-                    price: 10000,
-                    image_url: "https://delicure.rs/images/porudzbina/srednja.jpg"  
-                });
-            }
-            if (orderData.items.velika.quantity > 0) {
-                orderItems.push({
-                    name: "Box No.4-large",
-                    units: orderData.items.velika.quantity,
-                    price: 15000,
-                    image_url: "https://delicure.rs/images/porudzbina/velika.jpg"
-                });
-            }
-
-            const orderTotal = orderData.total;
-
-            // Prepare template parameters
-            const templateParams = {
-                order_id: orderData.order_id,
-                orders: orderItems,
-                cost: {
-                    total: orderTotal
-                },
-                ime_prezime: orderData.customer.ime + ' ' + orderData.customer.prezime,
-                email: orderData.customer.email,
-                delivery_time: orderData.delivery.datetime,
-                delivery_address: orderData.customer.adresa,
-                phone_number: orderData.customer.telefon
-            };
-
-            console.log("Template parameters:", templateParams);
-
-            // Send email using EmailJS
-            emailjs.send("service_gsq4kv5", "template_u01zony", templateParams)
-                .then((response) => {
-                    console.log("Email sent successfully:", response);
-                    alert(`Vaša porudžbina je uspešno primljena. Broj vaše porudžbine je: ${orderData.order_id}. Kontaktiraćemo vas uskoro.`);
-                    
-                    // Reset form
-                    this.reset();
-                    
-                    // Reset quantities
-                    if (mala1Quantity) mala1Quantity.value = 0;
-                    if (mala2Quantity) mala2Quantity.value = 0;
-                    if (srednjaQuantity) srednjaQuantity.value = 0;
-                    if (velikaQuantity) velikaQuantity.value = 0;
-                    
-                    // Update totals
-                    updateCheckoutSummary();
-                }, (error) => {
-                    console.error("Email error:", error);
-                    alert("Došlo je do greške prilikom slanja porudžbine. Molimo pokušajte ponovo.");
-                })
-                .finally(() => {
-                    // Reset button state
-                    submitBtn.innerHTML = originalText;
-                    submitBtn.disabled = false;
-                });
-          });
-        }
-      });
-
-      // Function to generate a professional order ID
-      function generateOrderId() {
-        const date = new Date();
-        const year = date.getFullYear().toString().slice(-2);
-        const month = (date.getMonth() + 1).toString().padStart(2, '0');
-        const day = date.getDate().toString().padStart(2, '0');
-        const random = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
-        return `DC${year}${month}${day}-${random}`;
-      }
-    </script>
-    <!-- Product Detail Modals -->
-    <!-- Mala 1 Modal -->
-    <div class="modal fade" id="mala1Modal" tabindex="-1" aria-labelledby="mala1ModalLabel" aria-hidden="true">
-      <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title" id="mala1ModalLabel">Box No.1-mini</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body">
-            <img src="images/porudzbina/mala_1.jpg" alt="Mala kutija 1" class="img-fluid mb-3">
-            <p>Detalji o Box No.1-mini:</p>
-            <br/>
-           <ul>
-            <li>Namenjena za 2 do 4 osobe.</li>
-            <li>Veličina 22*22cm.</li>
-            <li>U sebi sadrži 100g suvog vrata, 100g svinjske pršute, 100g gorgonzole, 60g parmezana, i pored toga krekere, suve kajsije, pistace, orahe, grožđe i med sa liofilizovanim limunom.</li>
-           </ul> </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Zatvori</button>
+    <!-- Box details dialog -->
+    <dialog class="sheet" id="boxDialog" aria-labelledby="boxDialogTitle">
+      <div class="sheet-inner">
+        <button class="sheet-close" type="button" aria-label="Zatvori" data-close>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+        <div class="sheet-media"><img alt="" /></div>
+        <div class="sheet-body">
+          <p class="eyebrow sheet-eyebrow"></p>
+          <h3 id="boxDialogTitle" class="sheet-title"></h3>
+          <ul class="sheet-meta"></ul>
+          <p class="sheet-contents"></p>
+          <div class="sheet-foot">
+            <strong class="sheet-price"></strong>
+            <button type="button" class="btn btn-gold sheet-add">Dodaj u porudžbinu</button>
           </div>
         </div>
       </div>
-    </div>
-    
-    <!-- Mala 2 Modal -->
-    <div class="modal fade" id="mala2Modal" tabindex="-1" aria-labelledby="mala2ModalLabel" aria-hidden="true">
-      <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title" id="mala2ModalLabel">Box No.2-mini</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body">
-            <img src="images/porudzbina/mala_2.jpg" alt="Mala kutija 2" class="img-fluid mb-3">
-            <p>Detalji o Box No.2-mini:</p>
-            <br/>
-            <ul>
-              <li>Namenjena za 2 do 4 osobe.</li>
-              <li>Veličina 22*22cm.</li>
-              <li>U sebi sadrži 100g goveđe pršute, 100g španske kobasice, 100g gaude, 60g bria, i pored toga krekere, crnu čokoladu, bademe, indijske orahe, grožđe i med sa liofilizovanim borovnicama.</li>
-             </ul></div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Zatvori</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    
-    <!-- Srednja Modal -->
-    <div class="modal fade" id="srednjaModal" tabindex="-1" aria-labelledby="srednjaModalLabel" aria-hidden="true">
-      <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title" id="srednjaModalLabel">Box No.3-medium</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body">
-            <img src="images/porudzbina/srednja.jpg" alt="Srednja kutija" class="img-fluid mb-3">
-            <p>Detalji o Box No.3-medium:<p>
-            <li>Namenjena za 5 do 7 osoba.</li>
-            <li>Veličina 33*33cm.</li>
-            <li>U sebi sadrži 120g suvog vrata, 120g svinjske pršute, 150g španske kobasice, 120g goveđe pršute, 100g gorgonzole, 100g parmezana, 125g bri, 150g gaude i pored toga krekere, masline, crnu čokoladu, suve kajsije, bademe, indijske orahe, pistace, orahe, grožđe, med sa liofilizovanim borovnicama.</li>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Zatvori</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    
-    <!-- Velika Modal -->
-    <div class="modal fade" id="velikaModal" tabindex="-1" aria-labelledby="velikaModalLabel" aria-hidden="true">
-      <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title" id="velikaModalLabel">Box No.4-large</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body">
-            <img src="images/porudzbina/velika.jpg" alt="Velika kutija" class="img-fluid mb-3">
-            <p>Detalji o Box No.4-large:</p>
-            <li>Namenjena za 9 do 12 osoba.</li>
-            <li>Veličina 44*44cm.</li>
-            <li>U sebi sadrži 200g suvog vrata, 200g svinjske pršute, 150g španske kobasice, 150g goveđe pršute, 200g gorgonzole, 125g parmezana, 125g bri, 250g gaude i pored toga krekere, masline, crnu čokoladu, suve kajsije, bademe, indijske orahe, pistace, orahe, grožđe, med sa liofilizovanim borovnicama i limunom.</li>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Zatvori</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        // Get all nav links
-        const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
-        const navbarToggler = document.querySelector('.navbar-toggler');
-        const navbarCollapse = document.querySelector('.navbar-collapse');
+    </dialog>
 
-        // Add click event listener to each nav link
-        navLinks.forEach(link => {
-          link.addEventListener('click', () => {
-            // Check if navbar is expanded (mobile menu is open)
-            if (navbarCollapse.classList.contains('show')) {
-              // Close the mobile menu
-              navbarToggler.click();
-            }
-          });
-        });
-      });
-    </script>
+    <!-- Success dialog -->
+    <dialog class="sheet success" id="successDialog" aria-labelledby="successTitle">
+      <div class="success-inner">
+        <svg class="success-check" viewBox="0 0 52 52" aria-hidden="true">
+          <circle cx="26" cy="26" r="24" />
+          <path d="M15 27l7 7 15-16" />
+        </svg>
+        <h3 id="successTitle">Hvala vam!</h3>
+        <p>Vaša porudžbina je uspešno primljena. Kontaktiraćemo vas uskoro.</p>
+        <p class="success-id">Broj porudžbine: <strong data-order-id></strong></p>
+        <button type="button" class="btn btn-ink" data-close>Zatvori</button>
+      </div>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/sr.js"></script>
+    <script src="main.js"></script>
   </body>
 </html>
