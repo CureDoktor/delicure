@@ -12,10 +12,10 @@
      ------------------------------------------------------------------ */
   // Product prices (in RSD)
   const prices = {
-    mala1: 6000,
-    mala2: 6000,
-    srednja: 10000,
-    velika: 15000
+    mala1: 4000,
+    mala2: 4000,
+    srednja: 8000,
+    velika: 12000
   };
 
   const BOXES = [
@@ -226,6 +226,29 @@
       });
     }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
     document.querySelectorAll('[data-reveal]').forEach((t) => io.observe(t));
+
+    // Fallback for iOS Safari, where the observer sometimes never fires for
+    // the JS-rendered box cards: reveal anything already on screen on scroll
+    let pending = 0;
+    const sweep = () => {
+      pending = 0;
+      const vh = window.innerHeight;
+      document.querySelectorAll('[data-reveal]:not(.is-in)').forEach((t) => {
+        const r = t.getBoundingClientRect();
+        if (r.top < vh * 0.92 && r.bottom > 0) {
+          t.classList.add('is-in');
+          io.unobserve(t);
+        }
+      });
+    };
+    const onScroll = () => {
+      if (!pending) pending = requestAnimationFrame(sweep);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    window.addEventListener('load', onScroll);
+    setTimeout(sweep, 1200);
+
     const hosts = new Set();
     document.querySelectorAll('[data-clip]').forEach((c) => hosts.add(c.parentElement));
     hosts.forEach((h) => {

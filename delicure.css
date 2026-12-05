@@ -676,6 +676,17 @@ p {
   transform: none;
   filter: blur(0);
 }
+/* No blur on the box cards: iOS Safari can fail to paint large filtered
+   layers with images inside, leaving the cards blank */
+.js .box-card[data-reveal] {
+  filter: none;
+  transition:
+    opacity 800ms var(--ease-out),
+    transform 900ms var(--ease-out),
+    border-color 220ms ease,
+    box-shadow 300ms var(--ease-out);
+  transition-delay: var(--delay, 0ms), var(--delay, 0ms), 0ms, 0ms;
+}
 
 /* Image reveal: clip-path wipe + inner image settles */
 .js [data-clip] {
